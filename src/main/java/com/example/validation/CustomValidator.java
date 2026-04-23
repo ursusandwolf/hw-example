@@ -1,5 +1,9 @@
 package com.example.validation;
 
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Map;
@@ -12,8 +16,9 @@ import java.util.regex.Pattern;
 public class CustomValidator {
 
     // Регулярное выражение для базовой проверки формата email.
-    private static final Pattern EMAIL_PATTERN = Pattern.compile(
-            "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$");
+    // Исправлена ошибка: обратный слеш перед точкой в регулярном выражении должен быть экранирован двойным обратным слешем в строке Java.
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9"
+            + ".-]+\\.[a-zA-Z]{2,}$");
 
     /**
      * Валидирует объект, проверяя все поля, помеченные пользовательскими аннотациями валидации.
