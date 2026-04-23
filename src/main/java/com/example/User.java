@@ -1,29 +1,47 @@
 package com.example;
 
-import jakarta.validation.constraints.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.example.validation.EmailValidation;
+import com.example.validation.NotNullValidation;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
+/**
+ * Пример класса пользователя с аннотациями кастомной валидации.
+ * Аннотации @NotNullValidation и @EmailValidation применяются к полям для декларации правил валидации.
+ * Удалены Spring/Jakarta Validation аннотации для демонстрации только кастомной системы.
+ * Поле age изменено на Integer для возможности проверки на null.
+ */
 public class User {
 
-    @NotBlank(message = "Username cannot be blank")
-    @Size(min = 3, max = 20, message = "Username must be between 3 and 20 characters")
+    @NotNullValidation(message = "Имя пользователя обязательно для заполнения.")
     private String username;
 
-    @Email(message = "Email should be valid")
-    @NotBlank(message = "Email cannot be blank")
+    @NotNullValidation(message = "Email является обязательным полем.")
+    @EmailValidation
     private String email;
 
-    @Min(value = 18, message = "Age must be at least 18")
-    @Max(value = 150, message = "Age cannot be greater than 150")
-    private int age;
+    // Поле age теперь Integer, чтобы можно было протестировать @NotNullValidation.
+    @NotNullValidation(message = "Возраст не может быть пустым.")
+    private Integer age;
 
-    @Pattern(regexp = "^[0-9]{10}$", message = "Phone number must be exactly 10 digits")
-    private String phoneNumber;
+    private String phoneNumber; // Оставлено без кастомных аннотаций для простоты примера.
+
+
+    /**
+     * Конструктор для создания объекта User.
+     * @param username Имя пользователя.
+     * @param email Email пользователя.
+     * @param age Возраст пользователя.
+     * @param phoneNumber Номер телефона пользователя.
+     */
+    public User(String username, String email, Integer age, String phoneNumber) {
+        this.username = username;
+        this.email = email;
+        this.age = age;
+        this.phoneNumber = phoneNumber;
+    }
+
+    // Геттеры
+    public String getUsername() { return username; }
+    public String getEmail() { return email; }
+    public Integer getAge() { return age; } // Возвращает Integer
+    public String getPhoneNumber() { return phoneNumber; }
 }
