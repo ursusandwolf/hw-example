@@ -9,8 +9,8 @@ import java.lang.annotation.Target;
  * Пользовательская аннотация для проверки, что поле не является null.
  * Может быть применена к полям класса.
  */
-@Retention(RetentionPolicy.RUNTIME) // Аннотация будет доступна во время выполнения (через рефлексию).
-@Target(ElementType.FIELD)       // Аннотация может быть применена только к полям класса.
+@Retention(RetentionPolicy.RUNTIME) // Аннотация доступна во время выполнения.
+@Target(ElementType.FIELD) // Аннотация может быть применена только к полям.
 public @interface NotNullValidation {
 
     /**

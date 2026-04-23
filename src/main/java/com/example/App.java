@@ -24,16 +24,17 @@ public class App {
         } else {
             System.out.println("Validation failed with " + violations.size() + " errors:");
             for (ConstraintViolation<User> violation : violations) {
-                System.out.println("- " + violation.getPropertyPath() + ": " + violation.getMessage());
+                System.out.println("- " + violation.getPropertyPath() + ": "
+                        + violation.getMessage());
             }
         }
-        
+
         // Create a valid user
         User validUser = new User("JohnDoe", "john@example.com", 25, "1234567890");
         Set<ConstraintViolation<User>> validViolations = validator.validate(validUser);
-        
+
         if (validViolations.isEmpty()) {
-            System.out.println("JohnDoe is valid!"); // Corrected: single-line string literal
+            System.out.println("JohnDoe is valid!");
         }
     }
 }
